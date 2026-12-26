@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
 """
+PROJE C - Su altı optik haberleşme: link bütçesi (1. Gün)
+=========================================================
 Görev : Deniz tabanındaki ölçüm istasyonu, üstünde duran bir su altı robotuna
         (ROV) topladığı veriyi kablosuz, yeşil ışıkla aktarır.
-
+Soru  : 10 Mbit/s hızla, hangi suda kaç metreden, ne kadar güvenlik payıyla?
 
 Zincir: LED gücü -> hüzmenin yayılması -> suyun yuttuğu ışık -> alıcı merceği
         -> fotodiyot akımı -> gürültü -> Q -> bit hata oranı (BER) -> menzil
@@ -50,7 +52,7 @@ KD_TABLO = np.array([  # lambda[nm], Kw[1/m], e, chi
 
 # --- Verici ---
 LAMBDA = 525.0          # [T] TK-C01: yeşil LED
-P_ORT = 1.0             # [T] ortalama optik güç [W]
+P_ORT = 0.5             # [T] TK-C06: ortalama optik güç [W], 3. Gün kararı
 SONME = 0.05            # [V] "0" bitinde kalan ışık / "1" bitindeki ışık
 ETA_T = 0.80            # [V] verici merceği ve penceresi
 LED_FWHM = 30.0         # [V] LED tayf genişliği [nm]
@@ -60,7 +62,7 @@ FOV_DER = 12.0          # [T] alıcının yarı görüş açısı: 10 derece + 2
 # --- Alıcı ---
 ETA_R = 0.80            # [V] alıcı penceresi ve merceği
 FILTRE_NM, FILTRE_T = 50.0, 0.90   # [T]/[V] optik filtre genişliği ve geçirgenliği
-ETENDUE_VERIM = 0.70    # [V] gerçek merceğin kuramsal sınıra oranı
+ETENDUE_VERIM = 0.692   # [K] 3. Gün Zemax tasarımı: 25,0 mm açıklık, %99,9 toplama
 # --- Haberleşme ---
 R_BIT = 10e6            # C-SYS-010 [bit/s], OOK-NRZ
 VERIM_PROTOKOL = 0.75   # [V] hata düzeltme ve paket başlıklarından sonra kalan net hız
