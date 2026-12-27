@@ -54,7 +54,14 @@ KD_TABLO = np.array([  # lambda[nm], Kw[1/m], e, chi
 LAMBDA = 525.0          # [T] TK-C01: yeşil LED
 P_ORT = 0.5             # [T] TK-C06: ortalama optik güç [W], 3. Gün kararı
 SONME = 0.05            # [V] "0" bitinde kalan ışık / "1" bitindeki ışık
-ETA_T = 0.80            # [V] verici merceği ve penceresi
+ETA_T = 0.96            # [V] verici merceği ve penceresinin kaplama kaybı
+MONTAJ_T = 0.82         # [K] 4. Gün tolerans analizi: 1000 vericinin %95'i en az bu oranda ışık veriyor
+HUZME_TABLO = [         # [K] 4. Gün: (sudaki açı [derece], şiddet [W/sr]), LED'in saçtığı 1 W için
+    (0, 5.94), (1, 5.96), (1.5, 6.04), (2, 6.16), (2.5, 6.33), (3, 6.55), (3.5, 6.83), (4, 7.14),
+    (4.5, 7.46), (5, 7.72), (5.5, 7.78), (6, 7.64), (6.5, 7.41), (7, 7.11), (7.5, 6.78), (8, 6.41),
+    (8.5, 6.01), (9, 5.58), (9.5, 5.12), (10, 4.63), (10.5, 4.11), (11, 3.56), (11.5, 2.99), (12, 2.39),
+    (12.5, 1.76), (13, 1.1), (13.5, 0.53), (14, 0.19), (14.5, 0.04), (15, 0.0)]
+CIKAN_PAY = 0.827       # [K] 4. Gün: LED ışığının mercekten çıkan bölümü
 LED_FWHM = 30.0         # [V] LED tayf genişliği [nm]
 # --- Hizalama ---
 HATA_DER = 10.0         # C-SYS-030: her iki uçta en büyük yönelme hatası [derece]
@@ -118,7 +125,7 @@ def en_iyi_yari_aci(hata_der):
     return math.degrees(math.acos(2 ** (-1.0 / m)))
 
 
-HUZME_DER = round(en_iyi_yari_aci(HATA_DER), 1)   # TK-C02
+HUZME_DER = round(en_iyi_yari_aci(HATA_DER), 1)   # TK-C02: merceğe verilen ilk hedef
 
 
 def mercek_capi_mm(det, fov_der=FOV_DER):
@@ -136,11 +143,18 @@ def tayf_payi():
     return FILTRE_T * math.erf(FILTRE_NM / 2 / (sigma * math.sqrt(2)))
 
 
+def siddet(aci_der, huzme=None):
+    """Suda o yöndeki şiddet [W/sr], LED'in saçtığı 1 W için. 4. Gün'den beri gerçek mercek;
+    huzme verilirse 1. Gün'ün Lambert modeli kullanılır."""
+    if huzme is None:
+        return MONTAJ_T * float(np.interp(aci_der, *zip(*HUZME_TABLO)))
+    m = lambert_m(huzme)
+    return (m + 1) / (2 * math.pi) * math.cos(math.radians(aci_der)) ** m
+
+
 def geo_kazanc(R, det=SECILEN, huzme=None, hata=HATA_DER):
     """Suyu hesaba katmadan, çıkan gücün merceğe düşen bölümü."""
-    m = lambert_m(HUZME_DER if huzme is None else huzme)
-    c = math.cos(math.radians(hata))
-    return (m + 1) / (2 * math.pi * R ** 2) * c ** m * alan_m2(det) * c
+    return siddet(hata, huzme) / R ** 2 * alan_m2(det) * math.cos(math.radians(hata))
 
 
 def alinan_guc(R, su, sinir="kotumser", P=P_ORT, det=SECILEN, huzme=None, hata=HATA_DER):
@@ -365,12 +379,12 @@ def dB(x):
 
 def link_butcesi(su):
     """Tek satır tek kazanç/kayıp: toplamları alınan gücü verir [dBm, dB]."""
-    R, s, m = GEREKSINIM[su][1], SU[su], lambert_m(HUZME_DER)
+    R, s = GEREKSINIM[su][1], SU[su]
     c = math.cos(math.radians(HATA_DER))
     satir = [("Ortalama optik güç (dBm)", dB(P_ORT * 1e3)),
-             ("Verici optiği", dB(ETA_T)),
-             ("Hüzme yayılması ve mercek alanı", dB((m + 1) / (2 * math.pi * R ** 2) * alan_m2(SECILEN))),
-             ("Yönelme hatası (iki uç)", dB(c ** m * c)),
+             ("Verici kaplama ve montaj kaybı", dB(ETA_T * MONTAJ_T)),
+             ("10°'deki şiddet ve mercek alanı", dB(siddet(HATA_DER) / MONTAJ_T / R ** 2 * alan_m2(SECILEN))),
+             ("Alıcının eğikliği", dB(c)),
              ("Suda soğurma", dB(math.exp(-s["a"] * R))),
              ("Suda saçılma (kötümser)", dB(math.exp(-s["b"] * R))),
              ("Filtre ve LED tayfı", dB(tayf_payi())),
@@ -400,7 +414,7 @@ def main():
 
     B, Rf, i = yukseltec(SECILEN)
     print(cizgi + "\n3) SEÇİLEN TASARIM")
-    print(f"   {LAMBDA:.0f} nm, {P_ORT:.1f} W, hüzme yarı açısı {HUZME_DER}° (m = {lambert_m(HUZME_DER):.0f}), {SECILEN}")
+    print(f"   {LAMBDA:.0f} nm, {P_ORT:.1f} W, 10°'de şiddet {siddet(HATA_DER) * ETA_T:.2f} W/sr/W, {SECILEN}")
     print(f"   Bant {B / 1e6:.1f} MHz, yükselteç gürültüsü {i * 1e9:.0f} nA (APD öncesine indirgenmiş {i / 50 * 1e9:.2f} nA)")
     print(f"   Duyarlılık: {duyarlilik_W() * 1e9:.1f} nW = {dB(duyarlilik_W() * 1e3):.1f} dBm")
 

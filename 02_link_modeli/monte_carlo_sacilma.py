@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-PROJE C - Su altı optik haberleşme: Monte Carlo ile saçılma (2. Gün)
+PROJE C - Su altı optik haberleşme: Monte Carlo ile saçılma (2. Gün, 4. Gün'de gerçek hüzmeyle güncellendi)
 ====================================================================
 1. Gün'de saçılan ışığı iki sınırla kuşattık:
   KÖTÜMSER : saçılan her foton kayıp          İYİMSER : hiçbiri kayıp değil
@@ -94,10 +94,15 @@ def dondur(u, psi, fi):
 # ---------------------------------------------------------------------------
 # 3. FOTON TAKİBİ
 # ---------------------------------------------------------------------------
+HUZME_ACI = np.radians(np.linspace(0, g1.HUZME_TABLO[-1][0], 3001))
+_i = np.interp(np.degrees(HUZME_ACI), *zip(*g1.HUZME_TABLO)) * np.sin(HUZME_ACI)
+HUZME_KUM = np.r_[0, np.cumsum(0.5 * (_i[1:] + _i[:-1]))]
+HUZME_KUM /= HUZME_KUM[-1]              # 0..1: ışığın bu açıya kadar olan bölümü
+
+
 def kaynaktan_cik(rng, n):
-    """Lambert m-dereceli hüzme, ekseni +z: cos(teta) = u^(1/(m+1))."""
-    m = g1.lambert_m(g1.HUZME_DER)
-    c = rng.random(n) ** (1 / (m + 1))
+    """4. Gün'de tasarlanan merceğin gerçek hüzmesi, ekseni +z (ters kümülatif yöntem)."""
+    c = np.cos(np.interp(rng.random(n), HUZME_KUM, HUZME_ACI))
     s, f = np.sqrt(1 - c ** 2), 2 * math.pi * rng.random(n)
     return np.column_stack([s * np.cos(f), s * np.sin(f), c])
 
@@ -153,7 +158,8 @@ def foton_izle(su, n, rng, tur="FF", dogrudan_say=False):
             break
         u = dondur(u, sacilma_acisi(rng, len(x), tur), 2 * math.pi * rng.random(len(x)))
         mertebe += 1
-    return W / n, (np.vstack(D) if D else np.zeros((0, 3)))
+    pay = g1.CIKAN_PAY * g1.MONTAJ_T                  # LED'in saçtığı ışığın suya çıkan bölümü
+    return pay * W / n, (np.vstack(D) * [1, 1, pay] if D else np.zeros((0, 3)))
 
 
 def dogrudan(su, R):
@@ -358,7 +364,7 @@ def main():
         y.writerows([[f"{x:.2f}".replace(".", ",") if isinstance(x, float) else x for x in r] for r in tablo])
 
     m25 = marj_mc(sims[0], 25.0)
-    print(f"   Berrak suda 25 m olsaydı: marj {m25:.1f} dB, 6 dB için {g1.P_ORT * 10 ** ((g1.MARJ_HEDEF - m25) / 10):.1f} W gerekirdi (1. Gün: 3.7 W)")
+    print(f"   Berrak suda 25 m olsaydı: marj {m25:.1f} dB, 6 dB için {g1.P_ORT * 10 ** ((g1.MARJ_HEDEF - m25) / 10):.1f} W gerekirdi")
 
     print(cizgi + "\n4) GECİKME: bitler birbirine karışıyor mu? (bit süresi 100 ns)")
     for sim in sims:
@@ -376,7 +382,7 @@ def main():
         zs = [en_sig_derinlik_mc(s, "asagi", det) for s in sims]
         print(f"   {det:<13} marj: " + " / ".join(f"{x:.1f}" for x in ms) + " dB | gündüz en sığ derinlik: " + " / ".join(f"{z:.1f}" for z in zs) + " m")
 
-    print(cizgi + "\n6b) MERCEK VERİMİ (3. Gün'de Zemax'tan gelecek; şimdilik %70 varsayım)")
+    print(cizgi + "\n6b) MERCEK VERİMİ (3. Gün tasarımı %69,2)")
     eski = g1.ETENDUE_VERIM
     for v in (0.5, 0.7, 0.9):
         g1.ETENDUE_VERIM = v
