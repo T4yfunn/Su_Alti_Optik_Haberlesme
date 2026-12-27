@@ -1,0 +1,6 @@
+# Python onbellegi
+__pycache__/
+# Buyuk ara veri, kod yeniden uretir
+*.npz
+# Acik Office dosyalari
+~$*

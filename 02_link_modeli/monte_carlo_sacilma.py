@@ -403,6 +403,15 @@ def main():
         print(f"   {su:<16} marj {marj_mc(kotu, g1.GEREKSINIM[su][1]):5.1f} dB | 6 dB payla {menzil_mc(kotu, 6.0):.1f} m")
         g1.SU[su] = eski
 
+    print(cizgi + "\n9) EN KÖTÜ DURUM: su %30 daha kayıplı ve kötümser saçılma fonksiyonu (TK-C06)")
+    print(f"   {'':<16}{'1 W':>8}{'0,5 W':>8}{'0,25 W':>8}")
+    for su in g1.SU:
+        eski = g1.SU[su]
+        g1.SU[su] = dict(a=eski["a"] * 1.3, b=eski["b"] * 1.3)
+        m = marj_mc(simulasyon(su, tur="HG", n=N_FOTON // 2), g1.GEREKSINIM[su][1])
+        print(f"   {su:<16}" + "".join(f"{m + 10 * math.log10(P / g1.P_ORT):>8.1f}" for P in (1.0, 0.5, 0.25)) + "  dB")
+        g1.SU[su] = eski
+
     for ad, fig in [("C06_Foton_Yollari", grafik_yollar()), ("C07_Monte_Carlo_Marj", grafik_marj(sims)),
                     ("C08_Gecikme", grafik_gecikme(sims)), ("C09_Gorus_Acisi", grafik_fov(sims))]:
         fig.savefig(os.path.join(klasor, ad + ".png"))

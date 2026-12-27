@@ -1,0 +1,54 @@
+1) KONTROLLER
+   Geri saçılma oranı (90 dereceden büyük): 0.0183  (Petzold: 0,0183)
+   5 dereceden küçük açıya saçılan pay: %56
+   Saçılmayan ışık, kıyı 4 m: Monte Carlo / formül = 0.989  (1 olmalı)
+------------------------------------------------------------------------------
+2) SAÇILMANIN GERÇEK ETKİSİ (400.000 foton/su)
+   Su               Menzil  Kötümser    Katkı   MC marj   İyimser  Hata payı
+   Berrak okyanus     15 m     8.8dB   +1.5dB    10.3dB    11.3dB    0.01 dB
+   Kıyı suyu          10 m     4.9dB   +6.1dB    11.0dB    14.4dB    0.02 dB
+   Bulanık liman       3 m     4.1dB  +16.0dB    20.1dB    27.9dB    0.04 dB
+------------------------------------------------------------------------------
+3) YENİ MENZİLLER
+   Berrak okyanus   6 dB payla  17.4 m ->  19.1 m   |  kopma  22.9 m ->  25.4 m  (iyimser 27.3 m)
+   Kıyı suyu        6 dB payla   9.6 m ->  12.7 m   |  kopma  12.0 m ->  16.2 m  (iyimser 20.5 m)
+   Bulanık liman    6 dB payla   2.9 m ->   5.6 m   |  kopma   3.3 m ->   6.9 m  (iyimser 12.7 m)
+   Berrak suda 25 m olsaydı: marj 0.4 dB, 6 dB için 1.8 W gerekirdi
+------------------------------------------------------------------------------
+4) GECİKME: bitler birbirine karışıyor mu? (bit süresi 100 ns)
+   Berrak okyanus   rms   0.12 ns | ışığın %99'u   0.49 ns içinde | ceza 0.002 dB
+   Kıyı suyu        rms   0.18 ns | ışığın %99'u   0.89 ns içinde | ceza 0.006 dB
+   Bulanık liman    rms   0.15 ns | ışığın %99'u   0.51 ns içinde | ceza 0.005 dB
+------------------------------------------------------------------------------
+5) GÖRÜŞ AÇISI: 12 dereceye göre alınan güç [dB]
+                         10°      12°      15°      20°      25°      30°
+   Berrak okyanus       +0.8     +0.0     -1.7     -4.0     -5.8     -7.2
+   Kıyı suyu            -0.8     +0.0     -1.2     -3.1     -4.8     -6.1
+   Bulanık liman        -1.3     +0.0     -0.4     -1.8     -3.1     -4.3
+------------------------------------------------------------------------------
+6) DEDEKTÖR KARARINA YENİDEN BAKIŞ (Monte Carlo marjıyla)
+   APD 5x5 mm    marj: 9.2 / 9.8 / 19.0 dB | gündüz en sığ derinlik: 24.5 / 13.5 / 5.0 m
+   APD 10x10 mm  marj: 10.3 / 11.0 / 20.1 dB | gündüz en sığ derinlik: 17.0 / 11.0 / 5.5 m
+------------------------------------------------------------------------------
+6b) MERCEK VERİMİ (3. Gün tasarımı %69,2)
+   %50: marj 7.5 / 8.2 / 17.3 dB | kıyıda 6 dB payla 11.1 m
+   %70: marj 10.4 / 11.1 / 20.2 dB | kıyıda 6 dB payla 12.7 m
+   %90: marj 12.6 / 13.3 / 22.4 dB | kıyıda 6 dB payla 14.0 m
+------------------------------------------------------------------------------
+7) SAÇILMA FONKSİYONU DEĞİŞİRSE (gereken menzilde marj)
+   Berrak okyanus   Fournier-Forand  10.3 dB | Henyey-Greenstein   9.9 dB
+   Kıyı suyu        Fournier-Forand  11.0 dB | Henyey-Greenstein   9.6 dB
+   Bulanık liman    Fournier-Forand  20.1 dB | Henyey-Greenstein  17.7 dB
+------------------------------------------------------------------------------
+8) SU %30 DAHA KAYIPLI OLSA (a ve b birlikte)
+   Berrak okyanus   marj   7.8 dB | 6 dB payla 16.5 m
+   Kıyı suyu        marj   7.7 dB | 6 dB payla 10.7 m
+   Bulanık liman    marj  16.9 dB | 6 dB payla 4.7 m
+------------------------------------------------------------------------------
+9) EN KÖTÜ DURUM: su %30 daha kayıplı ve kötümser saçılma fonksiyonu (TK-C06)
+                        1 W   0,5 W  0,25 W
+   Berrak okyanus      10.3     7.3     4.3  dB
+   Kıyı suyu            9.0     6.0     3.0  dB
+   Bulanık liman       17.3    14.3    11.3  dB
+==============================================================================
+Süre 13 s. Sonuçlar: sonuclar_C2

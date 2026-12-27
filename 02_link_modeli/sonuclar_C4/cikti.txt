@@ -1,0 +1,38 @@
+1) TASARIM (LED'in saçtığı 1 W için, kaplama kaybı hariç)
+   N-LASF44 indisi 1.8108 | mercekten çıkan pay %82.7 | suda 10° içine düşen %62.4
+   Şiddet: merkez 6.02, tepe 7.82 (5°), 10°'de 4.62 W/sr
+   Kaplamayla 10°'de 4.43, istenen 3.11 -> +1.5 dB
+   su_alti_optik_link.py içindeki HUZME_TABLO ile en büyük fark: %0.5
+   Yöne göre 10° şiddeti: tek LED'de 4.40 ... 4.81 (çip kare); iki LED 45° dönükse 4.61 ... 4.63
+------------------------------------------------------------------------------
+2) DUYARLILIK: tek şey değişirse 10°'deki şiddet
+                                       ortalama  en kötü yön   merkez  çıkan pay
+   Tasarım değeri                          4.62         4.41     5.97      82.6%
+   LED 0,1 mm yana                         4.60         3.92     5.99      82.6%
+   LED 0,2 mm yana                         4.57         3.44     6.07      82.6%
+   LED 0,3 mm yana                         4.52         2.96     6.20      82.5%
+   Aralık 1,5 mm                           5.10         4.97     4.25      85.6%
+   Aralık 1,9 mm                           3.87         3.57     8.38      79.6%
+   Aralık 2,2 mm                           2.16         2.06    13.80      75.1%
+   Yarıçap 6,4 mm                          4.41         4.15     7.41      83.0%
+   Yarıçap 6,6 mm                          4.82         4.68     4.66      82.3%
+   Kalınlık 5,8 mm                         4.83         4.69     5.22      83.4%
+   Kalınlık 6,2 mm                         4.37         4.10     6.91      81.8%
+   Mercek 1° eğik                          4.62         4.07     6.03      82.6%
+   LED görünen kenarı 1,2 mm               4.96         4.76     5.87      82.7%
+   LED görünen kenarı 1,7 mm               4.37         4.15     6.23      82.4%
+   510 nm                                  4.60         4.38     6.11      82.6%
+   540 nm                                  4.65         4.44     5.85      82.6%
+------------------------------------------------------------------------------
+3) TOLERANS: 1000 sanal verici (10°'de en kötü yön, kaplama dahil)
+   Ticari   4 LED birlikte: ortanca 3.81, en kötü %5 sınırı 3.17, isteneni sağlayan %96.1 | tek LED: %55 | 1 LED sönerse ortanca 2.77
+   Seçilen  4 LED birlikte: ortanca 4.06, en kötü %5 sınırı 3.67, isteneni sağlayan %100.0 | tek LED: %87 | 1 LED sönerse ortanca 3.00
+   Hassas   4 LED birlikte: ortanca 4.10, en kötü %5 sınırı 3.73, isteneni sağlayan %100.0 | tek LED: %92 | 1 LED sönerse ortanca 3.02
+   Link bütçesine giren MONTAJ_T: 0.83  (10° şiddetine göre)
+------------------------------------------------------------------------------
+4) LED: güç ve ısı
+   '1' bitinde LED başına 238 mW optik -> yaklaşık 328 mA (veri sayfası: 350 mA'de 254 mW, en çok 1000 mA)
+   LED başına ortalama ısı 0.31 W -> çip, lehim noktasından 2.0 °C sıcak (6,4 K/W)
+   4 LED'in ortalama elektrik gücü 1.7 W (sürücü hariç)
+==============================================================================
+Süre 91 s. Sonuçlar: sonuclar_C4

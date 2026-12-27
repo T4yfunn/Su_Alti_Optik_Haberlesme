@@ -1,0 +1,60 @@
+1) DALGA BOYU: gereken menzilde toplam kayıp [dB], kötümser sınır
+                            450 nm   490 nm   525 nm   550 nm
+   Berrak, 15 m                7.9      7.3      8.4      9.0
+   Kıyı, 10 m                 20.8     18.5     17.7     17.3
+   Verimli kıyı, 10 m         41.3     36.3     33.5     31.9
+--------------------------------------------------------------------------
+2) DEDEKTÖR SEÇİMİ (hepsi 12° görüş açısıyla)
+   PIN 10x10 mm   mercek 24.8 mm | duyarlılık  -27.5 dBm | Rf 16.2 kΩ | kıyıda marj -12.0 dB
+   APD 5x5 mm     mercek 12.4 mm | duyarlılık  -49.3 dBm | Rf 50.3 kΩ | kıyıda marj   3.7 dB
+   APD 10x10 mm   mercek 24.8 mm | duyarlılık  -44.5 dBm | Rf 16.2 kΩ | kıyıda marj   4.9 dB
+--------------------------------------------------------------------------
+3) SEÇİLEN TASARIM
+   525 nm, 0.5 W, 10°'de şiddet 3.64 W/sr/W, APD 10x10 mm
+   Bant 7.5 MHz, yükselteç gürültüsü 100 nA (APD öncesine indirgenmiş 2.00 nA)
+   Duyarlılık: 35.8 nW = -44.5 dBm
+--------------------------------------------------------------------------
+4) MENZİL TABLOSU (karanlık su)
+   ID         Su               İstenen     Marj   6 dB payla menzil   Kopma: kötümser-iyimser
+   C-SYS-011  Berrak okyanus      15 m    8.8dB             17.4 m          22.9 - 27.3 m   6 dB VAR
+   C-SYS-012  Kıyı suyu           10 m    4.9dB              9.6 m          12.0 - 20.5 m   6 dB YOK, bkz. Monte Carlo
+   C-SYS-013  Bulanık liman        3 m    4.1dB              2.9 m           3.3 - 12.7 m   6 dB YOK, bkz. Monte Carlo
+--------------------------------------------------------------------------
+4b) İLK İSTEK: berrak suda 25 m
+   Marj -2.1 dB. 6 dB için optik gücün 3.3 W olması gerekirdi.
+--------------------------------------------------------------------------
+4c) GÖREV: 1 GB verinin aktarımı
+   Süre 17.8 dakika, verici elektrik gücü 2.2 W, enerji 0.6 Wh
+--------------------------------------------------------------------------
+5) LİNK BÜTÇESİ [dB]
+                                       Berrak okyanus       Kıyı suyu   Bulanık liman
+   Ortalama optik güç (dBm)                      27.0            27.0            27.0
+   Verici kaplama ve montaj kaybı                -1.0            -1.0            -1.0
+   10°'deki şiddet ve mercek alanı              -50.0           -46.5           -36.0
+   Alıcının eğikliği                             -0.1            -0.1            -0.1
+   Suda soğurma                                  -7.4            -7.8            -4.8
+   Suda saçılma (kötümser)                       -2.4            -9.5           -23.8
+   Filtre ve LED tayfı                           -0.7            -0.7            -0.7
+   Alıcı optiği                                  -1.0            -1.0            -1.0
+   ALINAN GÜÇ (dBm)                             -35.6           -39.5           -40.3
+   Alıcı duyarlılığı (dBm)                      -44.5           -44.5           -44.5
+   LİNK MARJI (dB)                                8.8             4.9             4.1
+--------------------------------------------------------------------------
+6) GÜNEŞ: gündüz çalışılabilen en sığ derinlik
+   Berrak okyanus   alıcı aşağı bakarsa  18.5 m | yukarı bakarsa  45.0 m
+   Kıyı suyu        bu modelde karanlıkta da 6 dB yok, bkz. Monte Carlo
+   Bulanık liman    bu modelde karanlıkta da 6 dB yok, bkz. Monte Carlo
+--------------------------------------------------------------------------
+7) DİNAMİK ARALIK
+   1 m'de, tam hizalı: 692 µW -> yükselteç çıkışı 166 V olurdu (sınır 2 V)
+   Gereken güç/kazanç kısma: en az 19 dB; 10 m kıyıdaki sinyalden 38 dB güçlü
+--------------------------------------------------------------------------
+8) DUYARLILIK (kıyı, 6 dB payla taban menzil 9.6 m)
+   Su kaybı c (+%30 / −%30)         8.1 m ...  12.1 m
+   Veri hızı (20 / 5 Mbit/s)        7.9 m ...  11.3 m
+   Optik güç (0,5 / 2 W)            9.6 m ...  12.0 m
+   Yönelme hatası (12° / 5°)        8.5 m ...  10.5 m
+   Mercek verimi (0,5 / 0,9)        8.5 m ...  10.5 m
+   Kuantum verimi (0,6 / 0,8)       9.3 m ...   9.8 m
+==========================================================================
+Sonuçlar: sonuclar_C

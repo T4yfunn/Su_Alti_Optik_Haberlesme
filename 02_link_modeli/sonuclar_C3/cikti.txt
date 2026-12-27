@@ -1,0 +1,28 @@
+1) TASARIM (20 °C)
+   Odak uzaklığı 17.444 mm (Zemax: 17,444) | açıklık 25 mm | F/0.70
+    Su açısı  Dedektöre düşen   Leke RMS  Lekenin yeri
+        0.0°           100.0%      25 µm       0.00 mm
+        2.0°           100.0%      24 µm       0.82 mm
+        4.0°           100.0%      21 µm       1.63 mm
+        6.0°           100.0%      21 µm       2.44 mm
+        8.0°           100.0%      25 µm       3.24 mm
+        9.0°           100.0%      29 µm       3.64 mm
+       10.0°           100.0%      35 µm       4.03 mm
+       11.0°           100.0%      42 µm       4.42 mm
+       12.0°           100.0%      50 µm       4.81 mm
+       12.5°            49.7%      55 µm       5.00 mm
+       13.0°             0.0%      60 µm       5.20 mm
+       13.5°             0.0%      66 µm       5.39 mm
+       14.0°             0.0%      72 µm       5.58 mm
+------------------------------------------------------------------------------
+2) SICAKLIK (yeniden odaklama yok)
+     0 °C: 12°'de dedektöre düşen %100.0 | leke 50 µm | lekenin yeri 4.811 mm
+    20 °C: 12°'de dedektöre düşen %100.0 | leke 50 µm | lekenin yeri 4.811 mm
+    40 °C: 12°'de dedektöre düşen %100.0 | leke 51 µm | lekenin yeri 4.811 mm
+------------------------------------------------------------------------------
+3) TOLERANS: 1000 sanal alıcı (12°'de en kötü yön)
+   Ticari toleranslar                    %95'i sağlayan: % 69.2 | ortanca %98.1 | en kötü %5 sınırı %65.8
+   Hassas toleranslar                    %95'i sağlayan: % 99.8 | ortanca %100.0 | en kötü %5 sınırı %98.4
+   Hassas + dedektör ışıkla ortalanmış   %95'i sağlayan: %100.0 | ortanca %100.0 | en kötü %5 sınırı %99.5
+==============================================================================
+Süre 13 s. Sonuçlar: sonuclar_C3

@@ -9,11 +9,11 @@ Soru  : 10 Mbit/s hızla, hangi suda kaç metreden, ne kadar güvenlik payıyla?
 Zincir: LED gücü -> hüzmenin yayılması -> suyun yuttuğu ışık -> alıcı merceği
         -> fotodiyot akımı -> gürültü -> Q -> bit hata oranı (BER) -> menzil
 
-Bugünkü model saçılmayı tam çözmez, iki sınırla kuşatır:
+Bu model saçılmayı tam çözmez, iki sınırla kuşatır:
   KÖTÜMSER  üs = c = a + b : saçılan her foton kayıp sayılır
   İYİMSER   üs = a         : saçılan her foton yine alıcıya ulaşır sayılır
-Gerçek ikisinin arasındadır. Nerede olduğunu 2. Gün'de Monte Carlo bulacak.
-Gereksinimler KÖTÜMSER sınırla doğrulanır.
+Gerçek ikisinin arasındadır. Nerede olduğunu monte_carlo_sacilma.py bulur.
+Gereksinimler Monte Carlo sonucuyla değerlendirilir (monte_carlo_sacilma.py).
 
 Çalıştırma: python su_alti_optik_link.py     Çıktılar: sonuclar_C/ klasörü
 """
@@ -73,7 +73,7 @@ ETENDUE_VERIM = 0.692   # [K] 3. Gün Zemax tasarımı: 25,0 mm açıklık, %99,
 # --- Haberleşme ---
 R_BIT = 10e6            # C-SYS-010 [bit/s], OOK-NRZ
 VERIM_PROTOKOL = 0.75   # [V] hata düzeltme ve paket başlıklarından sonra kalan net hız
-VERIM_LED = 0.20        # [V] LED (%25) x sürücü (%80): optik güç / elektrik gücü
+VERIM_LED = 0.23        # [K] 4 LED ortalama 1,7 W (verici_mercegi.py), sürücü %80 [V]: optik güç / elektrik gücü
 BER_HEDEF = 1e-6        # C-SYS-011..013
 MARJ_HEDEF = 6.0        # C-SYS-014 [dB optik]: 3 dB cam kirlenmesi + 3 dB yaşlanma/türbülans
 # --- Güneş ---
@@ -423,7 +423,7 @@ def main():
     tablo = []
     for su, (rid, Ri) in GEREKSINIM.items():
         m0, r6, r0, ri = marj_dB(Ri, su), menzil(su, marj=MARJ_HEDEF), menzil(su), menzil(su, "iyimser")
-        ok = "KARŞILANDI" if m0 >= MARJ_HEDEF else "KARŞILANMADI"
+        ok = "6 dB VAR" if m0 >= MARJ_HEDEF else "6 dB YOK, bkz. Monte Carlo"
         print(f"   {rid:<11}{su:<16}{Ri:>6.0f} m{m0:>7.1f}dB{r6:>17.1f} m{r0:>14.1f} - {ri:.1f} m   {ok}")
         tablo.append([rid, su, Ri, m0, r6, r0, ri, ok])
     with open(os.path.join(klasor, "C_menzil_tablosu.csv"), "w", newline="", encoding="utf-8-sig") as f:
@@ -437,7 +437,7 @@ def main():
 
     print(cizgi + "\n4c) GÖREV: 1 GB verinin aktarımı")
     sure = 8e9 / (R_BIT * VERIM_PROTOKOL)
-    print(f"   Süre {sure / 60:.1f} dakika, verici elektrik gücü {P_ORT / VERIM_LED:.0f} W, enerji {P_ORT / VERIM_LED * sure / 3600:.1f} Wh")
+    print(f"   Süre {sure / 60:.1f} dakika, verici elektrik gücü {P_ORT / VERIM_LED:.1f} W, enerji {P_ORT / VERIM_LED * sure / 3600:.1f} Wh")
 
     print(cizgi + "\n5) LİNK BÜTÇESİ [dB]")
     b = {su: link_butcesi(su) for su in SU}
@@ -447,7 +447,11 @@ def main():
 
     print(cizgi + "\n6) GÜNEŞ: gündüz çalışılabilen en sığ derinlik")
     for su in SU:
-        print(f"   {su:<16} alıcı aşağı bakarsa {en_sig_derinlik(su, 'asagi'):5.1f} m | yukarı bakarsa {en_sig_derinlik(su, 'yukari'):5.1f} m")
+        a, y = (en_sig_derinlik(su, b) for b in ("asagi", "yukari"))
+        if math.isnan(a):
+            print(f"   {su:<16} bu modelde karanlıkta da 6 dB yok, bkz. Monte Carlo")
+        else:
+            print(f"   {su:<16} alıcı aşağı bakarsa {a:5.1f} m | yukarı bakarsa {y:5.1f} m")
 
     P1 = alinan_guc(1.0, "Berrak okyanus", "iyimser", hata=0)
     P2 = alinan_guc(10.0, "Kıyı suyu")

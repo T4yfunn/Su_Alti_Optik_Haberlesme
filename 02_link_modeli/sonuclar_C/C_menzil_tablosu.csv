@@ -1,0 +1,4 @@
+﻿ID;Su;Istenen_m;Marj_dB;Menzil_6dB_m;Kopma_kotumser_m;Kopma_iyimser_m;Sonuc
+C-SYS-011;Berrak okyanus;15,00;8,85;17,39;22,89;27,26;6 dB VAR
+C-SYS-012;Kıyı suyu;10,00;4,92;9,59;11,95;20,53;6 dB YOK, bkz. Monte Carlo
+C-SYS-013;Bulanık liman;3,00;4,13;2,85;3,34;12,67;6 dB YOK, bkz. Monte Carlo
