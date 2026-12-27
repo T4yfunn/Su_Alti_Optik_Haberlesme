@@ -1,24 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-PROJE C - Su altı optik haberleşme: Monte Carlo ile saçılma (2. Gün, 4. Gün'de gerçek hüzmeyle güncellendi)
-====================================================================
-1. Gün'de saçılan ışığı iki sınırla kuşattık:
-  KÖTÜMSER : saçılan her foton kayıp          İYİMSER : hiçbiri kayıp değil
-Bugün fotonları suda tek tek izleyip gerçekte kaçının alıcıya girdiğini sayıyoruz.
 
-Bir fotonun yolculuğu:
-  LED'den çık -> rastgele bir yol git -> saçıl (yeni yön) -> yine git -> ...
-  -> alıcının uzaklığından geçerken doğru yerde ve doğru açıda mı? -> say
-
-Üç hesap hilesi (hepsi sonucu değiştirmeden gürültüyü azaltır):
-  1) Soğurmada fotonu öldürmek yerine AĞIRLIĞINI e^(-a x yol) ile azaltırız.
-  2) Hiç saçılmayan ışığı saymayız; onun kesin formülü 1. Gün'de var.
-  3) 25 mm'lik mercek yerine, hüzme eksenine aynı açıdaki HALKAYI sayarız.
-     Hüzme ekseni çevresinde her yer eşdeğerdir; halka binlerce kat büyüktür.
-
-Çalıştırma: python monte_carlo_sacilma.py     Çıktılar: sonuclar_C2/ klasörü
-Aynı klasörde su_alti_optik_link.py (1. Gün) bulunmalı.
-"""
 import csv
 import math
 import os

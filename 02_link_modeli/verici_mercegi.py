@@ -1,20 +1,5 @@
-# -*- coding: utf-8 -*-
-"""
-PROJE C - Su altı optik haberleşme: verici merceği (4. Gün)
-===========================================================
-LED ışığı her yöne saçılır. Görev onu suda 10 dereceye kadar olan koniye toplamak.
-Verici: 4 yeşil LED (OSRAM GT CSSPM1.13), her birinin önünde AYNI mercek:
-düz-dışbükey, N-LASF44, R = 6,5 mm, kalınlık 6,0 mm, çap 12 mm, düz yüzü LED'e bakar.
 
-Bu dosya ışınları tek tek mercekten geçirir ve çıkan hüzmeyi ölçer. Zemax'taki
-Non-Sequential hesabın aynısını yapar; iki sonucu karşılaştırmak için yazıldı.
 
-Ölçü: ŞİDDET [W/sr], yani bir yöndeki birim katı açıya giden güç. Uzaktaki alıcının
-gördüğü ışık yalnızca buna bağlıdır. Bütün şiddetler LED'in saçtığı 1 W içindir.
-
-Çalıştırma: python verici_mercegi.py     Çıktılar: sonuclar_C4/ klasörü
-Aynı klasörde su_alti_optik_link.py bulunmalı.
-"""
 import csv
 import math
 import os

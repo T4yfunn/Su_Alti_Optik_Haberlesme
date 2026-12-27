@@ -1,22 +1,4 @@
-# -*- coding: utf-8 -*-
-"""
-PROJE C - Su altı optik haberleşme: link bütçesi (1. Gün)
-=========================================================
-Görev : Deniz tabanındaki ölçüm istasyonu, üstünde duran bir su altı robotuna
-        (ROV) topladığı veriyi kablosuz, yeşil ışıkla aktarır.
-Soru  : 10 Mbit/s hızla, hangi suda kaç metreden, ne kadar güvenlik payıyla?
 
-Zincir: LED gücü -> hüzmenin yayılması -> suyun yuttuğu ışık -> alıcı merceği
-        -> fotodiyot akımı -> gürültü -> Q -> bit hata oranı (BER) -> menzil
-
-Bu model saçılmayı tam çözmez, iki sınırla kuşatır:
-  KÖTÜMSER  üs = c = a + b : saçılan her foton kayıp sayılır
-  İYİMSER   üs = a         : saçılan her foton yine alıcıya ulaşır sayılır
-Gerçek ikisinin arasındadır. Nerede olduğunu monte_carlo_sacilma.py bulur.
-Gereksinimler Monte Carlo sonucuyla değerlendirilir (monte_carlo_sacilma.py).
-
-Çalıştırma: python su_alti_optik_link.py     Çıktılar: sonuclar_C/ klasörü
-"""
 import csv
 import math
 import os
@@ -27,9 +9,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-# ---------------------------------------------------------------------------
-# 1. GİRDİLER   [K] = kaynaktan   [V] = varsayım   [T] = tasarım seçimi
-# ---------------------------------------------------------------------------
+
 q, k_B, T_K = 1.602e-19, 1.381e-23, 300.0      # elektron yükü, Boltzmann, sıcaklık
 h_c = 1239.84                                  # foton enerjisi [eV] = 1239.84 / lambda[nm]
 N_SU = 1.34                                    # deniz suyunun kırılma indisi

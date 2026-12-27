@@ -1,17 +1,5 @@
-# -*- coding: utf-8 -*-
-"""
-PROJE C - Su altı optik haberleşme: alıcı merceği
-=================================================
-Sudan gelen ışığı 10x10 mm'lik dedektöre toplayan dört küresel mercek.
-Yüzey değerleri Zemax dosyasından alındı: 03_optik_tasarim/alici_mercek.ZOS
 
-Bu dosya ışınları merceklerden tek tek geçirir ve üç soruya bakar:
-  1) Suda 12 dereceye kadar gelen ışığın ne kadarı dedektöre düşüyor?  (C-SYS-034)
-  2) 0 ile 40 derece arasında sonuç değişiyor mu?                      (C-SYS-038)
-  3) Üretim ve montaj hataları sonucu ne kadar bozuyor?
 
-Çalıştırma: python alici_mercegi.py     Çıktılar: sonuclar_C3/ klasörü
-"""
 import csv
 import math
 import os
@@ -23,9 +11,6 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-# ---------------------------------------------------------------------------
-# 1. GİRDİLER   [Z] Zemax dosyasından   [K] kaynaktan   [V] varsayım     uzunluklar mm
-# ---------------------------------------------------------------------------
 N_SU = 1.34
 LAMBDALAR = (0.510, 0.525, 0.540)       # [Z] dalga boyu [mikrometre]
 DEDEKTOR = 10.0                         # [K] Hamamatsu S8664-1010 kenarı
