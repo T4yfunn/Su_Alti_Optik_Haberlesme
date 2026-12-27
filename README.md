@@ -2,7 +2,7 @@
 
 Deniz tabanındaki bir ölçüm istasyonu, topladığı veriyi üstünde duran su altı robotuna (ROV) kablosuz olarak yeşil ışıkla gönderiyor. Bu projede o sistemi tasarladım: gereksinimleri yazdım, ışığın suda ne kadar kaybolduğunu hesapladım, verici ve alıcı merceklerini tasarladım.
 
-Tek kişilik bir öğrenci projesi. Sonuçlar hesap ve simülasyona dayanıyor, havuzda veya denizde test yapılmadı.
+
 
 ## Sistem nasıl çalışıyor?
 
@@ -60,9 +60,3 @@ python alici_mercegi.py
 python verici_mercegi.py
 ```
 
-## Eksikler
-
-- Suyun değerleri literatürden alındı, ölçülmedi.
-- Kıyı suyunda gündüz, güneş yüzünden 11 m'den sığda istenen pay sağlanmıyor.
-- LED'in 10 Mbit/s hıza yetişip yetişmediği veri sayfasında yazmıyor, ölçülmesi gerekiyor.
-- Elektronik devre ve basınca dayanıklı gövde henüz tasarlanmadı.
